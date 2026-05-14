@@ -8,7 +8,6 @@ import CSVUpload, { DataBadge } from './components/CSVUpload';
 import Home       from './pages/Home';
 import Dashboard  from './pages/Dashboard';
 import MapView    from './pages/MapView';
-import Simulation from './pages/Simulation';
 import Chatbot    from './pages/Chatbot';
 import Analyzer   from './pages/Analyzer';
 import Research   from './pages/Research';
@@ -20,7 +19,6 @@ const NAV = [
   { to: '/',            icon: Bird,          label: 'Home' },
   { to: '/dashboard',   icon: Activity,      label: 'Dashboard' },
   { to: '/map',         icon: Map,           label: 'Map View' },
-  { to: '/simulation',  icon: Sliders,       label: 'Simulation' },
   { to: '/chat',        icon: MessageSquare, label: 'AI Chatbot' },
   { to: '/analyzer',    icon: Database,      label: 'Data Analyzer' },
   { to: '/research',    icon: BookOpen,      label: 'Research' },
@@ -104,7 +102,6 @@ function App() {
             <Route path="/"            element={<Home />} />
             <Route path="/dashboard"   element={<Dashboard />} />
             <Route path="/map"         element={<MapView />} />
-            <Route path="/simulation"  element={<Simulation />} />
             <Route path="/chat"        element={<Chatbot />} />
             <Route path="/analyzer"    element={<Analyzer />} />
             <Route path="/research"    element={<Research />} />

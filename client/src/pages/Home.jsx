@@ -59,9 +59,6 @@ const Home = () => {
           <Link to="/dashboard" className="px-8 py-4 bg-primary text-gray-900 rounded-full font-bold flex items-center gap-2 hover:bg-secondary transition-all shadow-[0_0_20px_rgba(0,255,136,0.4)]">
             Explore Data <ArrowRight size={20} />
           </Link>
-          <Link to="/simulation" className="px-8 py-4 bg-surface border border-gray-700 hover:border-primary text-white rounded-full font-bold flex items-center gap-2 transition-all">
-            Run Simulation <Zap size={20} />
-          </Link>
         </div>
       </motion.div>
     </div>

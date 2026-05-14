@@ -31,7 +31,7 @@ const Chatbot = () => {
 
     try {
       // Format history for Gemini omitting the very first system-style message if needed, or pass all
-      const history = newMessages.slice(0, -1).map(m => ({
+      const history = newMessages.slice(1, -1).map(m => ({
           role: m.role,
           parts: m.parts.map(p => ({text: p.text}))
       }));

@@ -5,8 +5,10 @@ Runs the complete ML pipeline and exposes results as JSON APIs.
 """
 
 import os, io, json
+# pyrefly: ignore [missing-import]
 import numpy as np
 import pandas as pd
+# pyrefly: ignore [missing-import]
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 
@@ -157,7 +159,10 @@ def run_pipeline(df: pd.DataFrame) -> dict:
                 "Nest_Sites_Visible", "Temperature_C", "Male_Sparrow_Count"]
     # use original df for raw correlation
     corr_series = df[num_cols].corr()["Male_Sparrow_Count"].drop("Male_Sparrow_Count")
-    correlation = {k: round(float(v), 3) for k, v in corr_series.items()}
+    correlation = {}
+    for k, v in corr_series.items():
+        val = float(v)
+        correlation[k] = 0.0 if pd.isna(val) else round(val, 3)
 
     # ── EDA: EMR vs sparrow count (scatter data) ──────────────────────────
     emr_scatter = [
@@ -344,6 +349,8 @@ def upload_dataset():
             "detected": list(df.columns)
         }), 422
 
+    df = df.dropna(subset=["Male_Sparrow_Count", "EMR_Total_GSM_V_per_m"])
+    
     # Fill optional columns with sensible defaults
     defaults = {
         "Distance_to_Nearest_Tower_m": 400,
@@ -358,6 +365,8 @@ def upload_dataset():
     for col, val in defaults.items():
         if col not in df.columns:
             df[col] = val
+        else:
+            df[col] = df[col].fillna(val)
 
     # Add Point_ID / dummy GPS if missing (dropped by run_pipeline anyway)
     for col in ["Point_ID", "Latitude", "Longitude", "Observation_Time"]:
